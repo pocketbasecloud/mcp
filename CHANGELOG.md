@@ -4,8 +4,18 @@ Versions of this repository: the client manifests, the MCP Registry entry and th
 (`https://mcp.pocketbasecloud.com/mcp`) is deployed separately and changes without a version here. Each version is a
 `v*` tag, published to the MCP Registry as `com.pocketbasecloud/mcp`.
 
-## Unreleased
+## 1.5.0 (2026-11-29)
 
+The server's tool catalog changed (47 tools, previews, revisions, two-step approval for deletes), so the skills and
+documentation here now come from the server's own repository.
+
+- Skills: the five the server ships and serves over the MCP skills extension: ship-app, change-schema,
+  launch-for-a-newcomer, stripe-payments and pocketbase-cloud-tools. The eleven earlier skills, and their evals and
+  eval runner, named tools the server retired and are removed.
+- `npm run validate` refuses a skill that names a retired tool.
+- README and `llms-install.md`: the 47 tools in 8 groups, the three access levels (read and write, build in previews,
+  read only), what is done in the portal, access tokens at `/mcp/token`, and no `features` option.
+- Manifests describe building, previewing and shipping apps, and no longer mention custom-domain tools.
 - Cline: `llms-install.md`, a Cline row in the README, and a 400 × 400 PNG logo for its marketplace.
 - Repository hardening: GitHub Actions pinned to commit SHAs, Dependabot for Actions, and the Registry key kept in a
   `mcp-registry` environment that only `v*` tags can use.

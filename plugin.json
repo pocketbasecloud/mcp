@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pocketbase-cloud",
-  "version": "1.4.3",
-  "description": "Connect AI agents to PocketBase Cloud: projects, PocketBase instances, deploys, domains, and the collections and records inside each instance, with skills for common workflows.",
+  "version": "1.5.0",
+  "description": "Build, preview and ship PocketBase apps on PocketBase Cloud from your AI assistant: PocketBase instances, collections and API rules, records, deploys and logs, previews and revisions, with skills for common workflows.",
   "author": {
     "name": "PocketBase Cloud",
     "url": "https://pocketbasecloud.com"

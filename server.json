@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.pocketbasecloud/mcp",
   "title": "PocketBase Cloud",
-  "description": "Manage PocketBase Cloud projects, instances, deploys, domains, collections and records.",
-  "version": "1.4.3",
+  "description": "Build, preview and ship PocketBase apps on PocketBase Cloud: instances, data, deploys and logs.",
+  "version": "1.5.0",
   "websiteUrl": "https://mcp.pocketbasecloud.com/",
   "icons": [
     {

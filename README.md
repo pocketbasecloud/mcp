@@ -5,7 +5,7 @@
 <h1 align="center">PocketBase Cloud MCP Server</h1>
 
 <p align="center">
-  <b>The official Model Context Protocol (MCP) server for PocketBase Cloud: a hosted bridge that lets your AI assistant work in your PocketBase Cloud account — projects, PocketBase instances, frontends and backends, deploys and logs, custom domains, and the collections and records inside each instance.</b>
+  <b>The official Model Context Protocol (MCP) server for PocketBase Cloud: a hosted bridge that lets your AI assistant build, preview and ship PocketBase apps in your PocketBase Cloud account — PocketBase instances, websites and services, deploys and logs, previews and revisions, and the collections and records inside each instance.</b>
 </p>
 
 <p align="center">
@@ -24,25 +24,25 @@
 
 ---
 
-**PocketBase Cloud** hosts PocketBase backends, frontends and server apps. Connect your account once, then ask your
-assistant in plain words; it picks and runs the right actions.
+**PocketBase Cloud** is the all-in-one PocketBase platform for building with AI: database, login, file storage,
+websites and services in one place. Connect your account once, then ask your assistant in plain words; it picks and
+runs the right actions.
 
 With the PocketBase Cloud MCP Server, your assistant can:
 
-* **See what is running:** projects, PocketBase instances, frontends and backends with their status, recent
-  deploys, and the logs of instances and backends.
-* **Find out why something broke:** read a failed deploy's build log and explain the fix.
-* **Start an app:** create projects and PocketBase instances in the region you choose.
-* **Ship:** add and verify custom domains, deploy hooks and static sites, and get the exact `pbc` command to deploy
-  your source code.
-* **Work with data:** design collections and API rules, and read, create, update and delete records.
-* **Harden an instance:** review API rules for security gaps, find slow requests, and back up before risky
-  changes.
+* **Start an app:** create a PocketBase instance, empty or from a ready-made starter (blog, store, booking and more).
+* **Build it:** design collections and API rules, write hooks, and deploy static sites, websites and services.
+* **Try changes safely:** make schema, rule and file changes on a preview, a copy at its own link, before they go
+  live, then ship the preview.
+* **Find out why something broke:** read runtime logs and build output, diagnose a failing resource, and roll back a
+  deploy or restore an earlier version of its files.
+* **Work with data:** read, count and write records, and test what an API rule lets a visitor or a user see.
+* **Harden an instance:** review API rules for security gaps, find slow requests, and back up before risky changes.
 
 > [!IMPORTANT]
-> **You choose the access when you connect:** read and write or read only, and all projects or a single one.
-> [Options](#options) in the server URL can narrow a connection, never widen it. Deleting needs your explicit
-> approval of that exact change.
+> **You choose the access when you connect:** read and write, build in previews, or read only, and all projects or a
+> single one. [Options](#options) in the server URL can narrow a connection, never widen it. Deleting or restoring
+> anything needs your explicit approval of that exact change.
 
 ## One-click setup
 
@@ -144,8 +144,8 @@ Web**; then each member clicks **Connect**.
 | Gemini CLI | `gemini extensions install https://github.com/pocketbasecloud/mcp`, then `/mcp auth pocketbasecloud` |
 | Any other MCP client | The server URL, with the Streamable HTTP transport and OAuth |
 
-**Scripts and CI:** instead of signing in, send a PocketBase Cloud CLI access token (portal → Account → CLI access
-token) as `Authorization: Bearer <token>`. See [How it works](#how-it-works).
+**Scripts and CI:** instead of signing in, send a PocketBase Cloud access token (portal → Account → Access tokens)
+to `https://mcp.pocketbasecloud.com/mcp/token` as `Authorization: Bearer <token>`. See [How it works](#how-it-works).
 
 ## Contents
 
@@ -185,22 +185,26 @@ checks it.
 
 ## Tools
 
-The server groups its tools. Groups marked *opt-in* are added with the [`features`](#options) option. The live
-list, with every tool, is on the [connect page](https://mcp.pocketbasecloud.com/).
+47 tools in 8 groups. Every connection gets every group; the access you chose decides which of them may change
+anything. The live list is on the [connect page](https://mcp.pocketbasecloud.com/).
 
-| Group | Default | What it covers |
-| --- | :---: | --- |
-| `account` | ✅ | Overview of the account, plan and Free trial, projects, regions; create a project. |
-| `resources` | ✅ | PocketBase instances, frontends and backends: list, inspect, create an instance, runtime settings, continuous backup. |
-| `deploy` | ✅ | Deploys and their build logs, runtime logs, a one-call diagnosis, hooks, static sites, and the `pbc` command to deploy source code. |
-| `domains` | ✅ | Add, verify, check and remove custom domains. |
-| `docs` | ✅ | Search the PocketBase and PocketBase Cloud guide for agents. |
-| `database` | ✅ | Inside an instance: collections, API rules, records, request logs, backups, crons, security and performance checks, TypeScript types. |
-| `env` | opt-in | Environment variables of a resource (build-time for frontends); values are never read back. |
-| `database_admin` | opt-in | Bulk deletes and restores: truncate or delete a collection, remove fields, restore or delete a backup. |
+| Group | Tools |
+| --- | --- |
+| Account | `get_overview` |
+| Resources | `list_starters`, `get_resource`, `create_resource`, `restart_resource` |
+| Deploys, files and previews | `diagnose_resource`, `get_logs`, `get_deployment`, `rollback_deployment`, `deploy_resource`, `list_cloud_files`, `read_cloud_file`, `search_cloud_files`, `edit_cloud_file`, `write_cloud_files`, `create_upload_link`, `get_revision`, `restore_revision`, `create_preview`, `list_previews`, `diff_preview`, `update_preview`, `ship_preview`, `discard_preview`, `resolve_conflict` |
+| Database (inside an instance) | `get_collection`, `list_records`, `check_resource`, `apply_collections`, `update_api_rules`, `write_records`, `delete_record`, `create_backup`, `run_cron`, `get_pocketbase_settings`, `update_pocketbase_settings`, `send_test_email` |
+| Database admin | `truncate_collection`, `delete_collection`, `remove_fields`, `restore_backup`, `delete_backup` |
+| Testing | `read_pocketbase_api`, `write_pocketbase_api`, `create_test_user` |
+| Environment variables | `request_env_values` |
+| Docs | `search_docs` |
 
-Not available on purpose: deleting projects or resources (use the portal or `pbc`), and building source code on
-the server (it runs on your machine; the server gives you the `pbc` command).
+**Done in the portal, on purpose:** custom domains, GitHub pushes, private access, moving an instance, continuous
+backup, deleting a resource, and typing secret values. The assistant gives you the link to the right portal page
+(`request_env_values` opens the env page with the names filled in), so a secret never passes through the
+conversation.
+
+A call to a tool name from an earlier version answers with the tool that does that job now.
 
 ## Options
 
@@ -208,9 +212,8 @@ Add these to the server URL's query string. They can narrow what you approved wh
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `read_only` | `false` | Only tools that read. |
+| `read_only` | `false` | Only tools that read, plus the dry runs that show a change without making it. |
 | `project_ref` | none | Limit every tool to one project. |
-| `features` | `account,resources,deploy,domains,database,docs` | The tool groups. Add `env` for environment variables, `database_admin` for bulk deletes and restores. |
 
 For example: `https://mcp.pocketbasecloud.com/mcp?read_only=true&project_ref=<project id>`.
 
@@ -220,16 +223,17 @@ For example: `https://mcp.pocketbasecloud.com/mcp?read_only=true&project_ref=<pr
 
 * A **PocketBase Cloud account**. You sign in on the PocketBase Cloud portal when you connect.
 * What you can create and deploy depends on your **plan**; new accounts start with a Free trial.
-* Deploying **source code** also needs the PocketBase Cloud CLI, `pbc`, on your machine; the server tells you the
-  exact command to run.
+* A finished build made on your machine (such as a Next.js build) deploys with the PocketBase Cloud CLI, `pbc`;
+  the server gives you the exact command. Source code deploys without it.
 * An MCP client that supports remote servers (Streamable HTTP) and OAuth. For Claude, adding a custom connector
   needs a plan that allows it.
 
 ## Data and security
 
-* **Your PocketBase Cloud session stays on the server.** Signing in stores the connection you approved, with your
-  PocketBase Cloud session encrypted inside it. Your assistant gets its own token, valid for an hour and refreshed
-  automatically; it never sees your PocketBase Cloud credentials.
+* **Each connection has its own token.** Signing in stores the connection you approved, with a token made for that
+  connection alone, limited to the access and projects you chose. Disconnecting the agent in PocketBase Cloud revokes
+  it at once. Your assistant gets its own token, valid for an hour and refreshed automatically; it never sees your
+  PocketBase Cloud credentials.
 * **Connections end when unused.** Remove the app in your assistant to disconnect; a connection is deleted after
   30 days without use.
 * **No copies of your data.** The server never stores records, files or logs from your instances; it passes them
@@ -237,11 +241,11 @@ For example: `https://mcp.pocketbasecloud.com/mcp?read_only=true&project_ref=<pr
 * **Minimal telemetry.** For reliability it records each tool call (the tool, its target, the outcome, a shortened
   error and the duration) with a pseudonymous ID, and deletes those records after 90 days. It never records what
   you asked.
-* **Guardrails on changes.** Tools that delete or restore need explicit confirmation (`confirm: true`); deleting a
-  collection also needs its name typed again; bulk deletes and restores back the instance up first and return the
-  backup's name. Restoring it brings records back, but not a deleted collection or field: instances replay that
-  change when they restart, so restore the backup into a new instance instead. Changing the type of an existing field
-  is refused.
+* **Guardrails on changes.** Tools that delete or restore need your approval twice: the assistant asks in chat and
+  sends `confirm: true`, then your client shows an approval form where it can. A schema, rule, hook or file change to
+  a live instance that holds records goes to a preview first, unless you ask to change live. Deleting a collection
+  also needs its name typed again; bulk deletes and restores back the instance up first. A backup brings records
+  back, not a deleted collection or field.
 * **Instance credentials are never held.** Database tools reach an instance through PocketBase Cloud, and only the
   calls those tools make are allowed: no instance settings, no backup downloads, no writes to system collections
   such as `_superusers`.
@@ -260,51 +264,47 @@ Your AI client ──Streamable HTTP──▶ mcp.pocketbasecloud.com/mcp ──
 ### Sign-in (OAuth 2.1)
 
 The server supports OAuth 2.1 with dynamic client registration. When your client connects, it opens the PocketBase
-Cloud portal, where you sign in as usual and choose the access (read and write, or read only) and the projects
-(all, or one). Each token refresh renews the connection, so it stays valid while you use it.
+Cloud portal, where you sign in as usual and choose the access 
+(all, or one). The access is read and write, build in previews (changes land only in previews), or read only, and the
+projects are all of them or one. Each token refresh renews the connection, so it stays valid while you use it.
 
-### CLI token (scripts and CI)
+### Access token (scripts and CI)
 
-For automation, send a PocketBase Cloud CLI access token directly:
+For automation, send a PocketBase Cloud access token to its own address, `/mcp/token`:
 
 ```sh
 claude mcp add --transport http pocketbasecloud \
-  "https://mcp.pocketbasecloud.com/mcp?project_ref=<project id>&read_only=true" \
+  "https://mcp.pocketbasecloud.com/mcp/token?project_ref=<project id>&read_only=true" \
   --header "Authorization: Bearer <token>"
 ```
 
-This forwards your token to PocketBase Cloud as is (token passthrough); interactive clients should use OAuth.
+`/mcp` itself takes only sign-in, and answers a token with an error naming `/mcp/token`. The token's own project and
+permissions apply, and the URL can only narrow them. Interactive clients should use sign-in.
 
 ## Example prompts
 
-* "What's running in my PocketBase Cloud account right now?"
-* "Why did the last deploy of my frontend fail?"
-* "Create a new PocketBase instance called `shop-db` in my Demo shop project."
-* "Add the domain `api.example.com` to my backend and tell me which DNS record to create."
-* "Give me the command to deploy this folder as a new backend."
-* "Check the API rules of `shop-db` for security problems."
-* "In `shop-db`, how many orders are paid, pending and refunded? Then show me the five newest."
-* "Set up user accounts in `shop-db` so each user only sees their own orders."
+* "Build me a waitlist page that saves sign-ups, and give me the live link."
+* "Add a gift note field to the orders in `shop-db`, and let me try it on a preview before it goes live."
+* "My app is failing. Find out what broke and fix it."
+* "Check `shop-db` for security gaps anyone could exploit, and tell me how to close them."
+* "What's running in my PocketBase Cloud account, and does anything need my attention?"
+* "Add Stripe Checkout to my store, and tell me which keys to set."
 
 ## Skills
 
-[`skills/`](skills/) holds workflows that every plugin in this repository installs:
+[`skills/`](skills/) holds workflows that every plugin in this repository installs. The server also serves them over
+the MCP skills extension (`skill://pocketbasecloud/<name>/SKILL.md`), so a client with skills support gets them
+without the plugin.
 
 | Skill | Use it for |
 | --- | --- |
-| [`getting-started`](skills/getting-started/SKILL.md) | A first project and PocketBase instance. |
-| [`debug-deploy`](skills/debug-deploy/SKILL.md) | Why a deploy failed, and the command to deploy again. |
-| [`review-security`](skills/review-security/SKILL.md) | API rules that are too open, fixed with your approval. |
-| [`setup-user-accounts`](skills/setup-user-accounts/SKILL.md) | Users, per-user collections and safe rules. |
-| [`design-collections`](skills/design-collections/SKILL.md) | An app's collections, relations, indexes and rules. |
-| [`change-schema`](skills/change-schema/SKILL.md) | Changing fields that already hold data, without losing records. |
-| [`investigate-errors`](skills/investigate-errors/SKILL.md) | Why the app gets errors or empty lists, and the fix. |
-| [`launch-checklist`](skills/launch-checklist/SKILL.md) | A read-only, scored check before going live. |
-| [`write-hooks`](skills/write-hooks/SKILL.md) | Server code in `pb_hooks`, read first and deployed with approval. |
-| [`ship-app`](skills/ship-app/SKILL.md) | A site online from `pb_public` or a frontend, sent whole. |
-| [`import-data`](skills/import-data/SKILL.md) | Rows from CSV or JSON, checked and imported with approval. |
+| [`ship-app`](skills/ship-app/SKILL.md) | Put a site or app change online, and check it really is live. |
+| [`change-schema`](skills/change-schema/SKILL.md) | Rename, retype or constrain fields that already hold records, without losing data. |
+| [`launch-for-a-newcomer`](skills/launch-for-a-newcomer/SKILL.md) | Take someone with no technical background from an idea to a live app, in plain words. |
+| [`stripe-payments`](skills/stripe-payments/SKILL.md) | Take payments with Stripe Checkout in a PocketBase app. |
+| [`pocketbase-cloud-tools`](skills/pocketbase-cloud-tools/SKILL.md) | Limits, edge cases and related tools for each tool, beyond its short description. |
 
-With a plain MCP setup (no plugin), copy a skill's folder into your client's skills directory, or ask your
+With a plain MCP setup and no skills support, copy a skill's folder into your client's skills directory, or ask your
 assistant to read the `SKILL.md`.
 
 ## Troubleshooting
@@ -314,8 +314,9 @@ assistant to read the `SKILL.md`.
 | "There was a problem connecting" | Check the URL ends in `/mcp`: `https://mcp.pocketbasecloud.com/mcp`. |
 | The tools don't appear | Finish the PocketBase Cloud sign-in, and enable the connector for the chat. If needed, remove and add it again. |
 | Only reading tools appear | The connection is read-only, from the sign-in choice or `read_only=true`. Reconnect and choose read and write. |
+| Changes land only in a preview | The connection is "build in previews", or the instance holds records and you didn't ask to change live. Ship the preview, or ask to change live. |
+| A tool name from an older setup is refused | The tool was replaced; the error names the one that does that job now. |
 | Only one project is visible | The connection is limited to one project. Reconnect and choose all projects, or drop `project_ref`. |
-| Database tools are missing | They come with the `database` group, which is on by default; check that `features` in the URL still includes it. |
 | Asked to sign in again | A connection unused for 30 days ends; sign in again. |
 | Cursor sign-in fails with "Invalid redirect URI" | Update Cursor. Current versions sign in through `http://localhost`; older ones used a `cursor://` callback, which the server doesn't accept. |
 | Claude asks how it identifies itself | Choose **Register automatically**. |

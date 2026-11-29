@@ -6,8 +6,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test scripts/*.test.mjs evals/*.test.mjs",
-    "eval": "node evals/run-evals.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "validate": "node scripts/validate.mjs"
   }
 }
