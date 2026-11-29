@@ -1,8 +1,8 @@
 {
   "name": "pocketbase-cloud",
   "displayName": "PocketBase Cloud",
-  "version": "1.4.3",
-  "description": "Work in your PocketBase Cloud account from Claude: projects, PocketBase instances, deploys and logs, custom domains, and the collections, API rules and records inside each instance.",
+  "version": "1.5.0",
+  "description": "Build, preview and ship PocketBase apps on PocketBase Cloud from Claude: PocketBase instances, collections, API rules and records, deploys and logs, previews before live, and earlier versions you can restore.",
   "author": {
     "name": "PocketBase Cloud",
     "url": "https://pocketbasecloud.com"

@@ -1,8 +1,8 @@
 {
   "name": "pocketbase-cloud",
   "displayName": "PocketBase Cloud",
-  "description": "PocketBase Cloud plugin for Cursor: MCP and skills for projects, PocketBase instances, deploys, security reviews and collections.",
-  "version": "1.4.3",
+  "description": "PocketBase Cloud plugin for Cursor: MCP and skills to build, preview and ship PocketBase apps: instances, collections, records, deploys, logs and previews.",
+  "version": "1.5.0",
   "author": {
     "name": "PocketBase Cloud"
   },

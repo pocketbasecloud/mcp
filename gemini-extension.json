@@ -1,7 +1,7 @@
 {
   "name": "pocketbase-cloud",
-  "version": "1.4.3",
-  "description": "PocketBase Cloud: projects, PocketBase instances, deploys, domains, collections and records.",
+  "version": "1.5.0",
+  "description": "PocketBase Cloud: build, preview and ship PocketBase apps: instances, collections, records, deploys and logs.",
   "mcpServers": {
     "pocketbasecloud": {
       "httpUrl": "https://mcp.pocketbasecloud.com/mcp"
