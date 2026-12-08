@@ -16,6 +16,10 @@
 </p>
 
 <p align="center">
+  <a href="https://glama.ai/mcp/connectors/com.pocketbasecloud/mcp"><img src="https://glama.ai/mcp/connectors/com.pocketbasecloud/mcp/badges/score.svg" alt="PocketBase Cloud MCP connector – tool definition quality and endpoint health on Glama"></a>
+</p>
+
+<p align="center">
   <a href="https://mcp.pocketbasecloud.com/"><b>Connect page</b></a> ·
   <a href="#tools"><b>Tools</b></a> ·
   <a href="#data-and-security"><b>Data and security</b></a> ·
