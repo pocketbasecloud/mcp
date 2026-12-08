@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/pocketbasecloud/mcp/stargazers"><img src="https://img.shields.io/github/stars/pocketbasecloud/mcp?style=social" alt="GitHub stars"></a>
   <a href="https://glama.ai/mcp/connectors/com.pocketbasecloud/mcp"><img src="https://glama.ai/mcp/connectors/com.pocketbasecloud/mcp/badges/score.svg" alt="PocketBase Cloud MCP connector – tool definition quality and endpoint health on Glama"></a>
 </p>
 
@@ -331,6 +332,7 @@ Found a security issue? Please don't open a public issue; see [SECURITY.md](SECU
 
 ## Support and feedback
 
+* **Find this useful?** [Star the repo](https://github.com/pocketbasecloud/mcp/stargazers) ⭐ so other PocketBase builders can find it.
 * **Bugs and ideas:** [open an issue](https://github.com/pocketbasecloud/mcp/issues/new/choose).
 * **Account, billing and platform questions:** [PocketBase Cloud](https://pocketbasecloud.com).
 * **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md).
