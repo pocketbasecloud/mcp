@@ -27,6 +27,10 @@
   <a href="https://pocketbasecloud.com"><b>PocketBase Cloud</b></a>
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Asking an AI assistant to build a waitlist page: it calls list_starters, create_resource with the landing starter, get_deployment and check_resource on PocketBase Cloud, returns the live link, and the live waitlist page opens" width="900">
+</p>
+
 ---
 
 **PocketBase Cloud** is the all-in-one PocketBase platform for building with AI: database, login, file storage,
