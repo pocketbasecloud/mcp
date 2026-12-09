@@ -25,7 +25,7 @@
     "deploy",
     "mcp"
   ],
-  "logo": "assets/logo.svg",
+  "logo": "assets/logo-mono.svg",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"
 }
