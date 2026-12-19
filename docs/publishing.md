@@ -17,33 +17,20 @@ The Registry holds only this metadata (name, description, server URL, links, ver
 deploy of the server needs no new entry. Publish again when the metadata changes, with a new version: a published
 version can't be changed.
 
-### Release (automatic)
+### Release
 
-Bump the version in every manifest in a pull request (`main` takes changes only through pull requests with the
-`validate` check passing), merge it, then push a tag with the same version from an up-to-date `main`:
+Bump the version in every manifest in a pull request and merge it. From an up-to-date `main`, check the manifests,
+tag the release, then publish it by hand as below with the same version:
 
 ```sh
+npm test && npm run validate
 git tag v1.1.0 && git push origin v1.1.0
 ```
 
-[`publish.yml`](../.github/workflows/publish.yml) checks the manifests, refuses a tag that differs from
-`server.json`'s version, installs a pinned `mcp-publisher` after checking its checksum, signs in by DNS with the
-`MCP_PRIVATE_KEY` secret, and publishes.
+A ruleset lets only repository admins create `v*` tags, and nobody move or delete one. Check that the tag matches
+`server.json`'s `version` before publishing: the Registry never takes the same version twice.
 
-Who can publish:
-- The job runs in the `mcp-registry` environment, which only `v*` tags may deploy to, and the secret belongs to that
-  environment, so a workflow on any other branch or tag cannot read it.
-- A ruleset lets only repository admins create `v*` tags, and nobody move or delete one.
-
-The secret holds the key's private part in hex, the same string step 3 below computes. Set it from the key without
-printing it:
-
-```sh
-openssl pkey -in key.pem -noout -text | grep -A3 "priv:" | tail -n +2 | tr -d ' :\n' \
-  | gh secret set MCP_PRIVATE_KEY -R pocketbasecloud/mcp --env mcp-registry
-```
-
-### Set up, or publish by hand
+### Set up and publish
 
 1. **Create a key** (OpenSSL 3; on macOS use Homebrew's `openssl`, since the system LibreSSL lacks Ed25519):
 
