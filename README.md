@@ -18,6 +18,7 @@
 <p align="center">
   <a href="https://github.com/pocketbasecloud/mcp/stargazers"><img src="https://img.shields.io/github/stars/pocketbasecloud/mcp?style=social" alt="GitHub stars"></a>
   <a href="https://glama.ai/mcp/connectors/com.pocketbasecloud/mcp"><img src="https://glama.ai/mcp/connectors/com.pocketbasecloud/mcp/badges/score.svg" alt="PocketBase Cloud MCP connector – tool definition quality and endpoint health on Glama"></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-pocketbasecloud-mcp-ae37c53b"><img src="https://mcp-index.tensorblock.co/v1/servers/github-pocketbasecloud-mcp-ae37c53b/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 <p align="center">
